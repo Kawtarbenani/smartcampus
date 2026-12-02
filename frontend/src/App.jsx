@@ -5,6 +5,7 @@ import Formations from './pages/Formations';
 import Etudiants from './pages/Etudiants';
 import Enseignants from './pages/Enseignants';
 import EnseignantDashboard from './pages/EnseignantDashboard';
+import EtudiantFiche from './pages/EtudiantFiche';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="/admin/etudiants" element={<Etudiants />} />
         <Route path="/admin/enseignants" element={<Enseignants />} />
         <Route path="/enseignant/dashboard" element={<EnseignantDashboard />} />
+        <Route path="/etudiant/fiche" element={<EtudiantFiche />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </Router>

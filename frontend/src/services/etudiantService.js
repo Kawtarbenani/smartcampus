@@ -19,4 +19,8 @@ export const etudiantService = {
     }).then(r => r.data),  create: (data) => axios.post(API_URL, data, getAuthHeaders()).then(r => r.data),
   update: (id, data) => axios.put(`${API_URL}/${id}`, data, getAuthHeaders()).then(r => r.data),
   remove: (id) => axios.delete(`${API_URL}/${id}`, getAuthHeaders()),
+
+  getMaFiche: () =>
+    axios.get('http://localhost:8081/api/etudiant/fiche', getAuthHeaders())
+      .then(r => r.data),
 };
