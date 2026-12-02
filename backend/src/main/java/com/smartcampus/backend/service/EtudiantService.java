@@ -117,4 +117,14 @@ public class EtudiantService {
                 .map(this::toResponse)
                 .toList();
     }
+
+    public EtudiantResponse getMaFiche(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable"));
+
+        Etudiant etudiant = etudiantRepository.findById(user.getId())
+                .orElseThrow(() -> new IllegalArgumentException("Fiche étudiant introuvable"));
+
+        return toResponse(etudiant);
+    }
 }
