@@ -7,6 +7,7 @@ import Enseignants from './pages/Enseignants';
 import EnseignantDashboard from './pages/EnseignantDashboard';
 import EtudiantFiche from './pages/EtudiantFiche';
 import Planification from './pages/Planification';
+import EmploiDuTemps from './pages/EmploiDuTemps';
 
 function App() {
   return (
@@ -19,7 +20,8 @@ function App() {
         <Route path="/admin/enseignants" element={<Enseignants />} />
         <Route path="/enseignant/dashboard" element={<EnseignantDashboard />} />
         <Route path="/etudiant/fiche" element={<EtudiantFiche />} />
-	<Route path="/admin/planification" element={<Planification />} />
+        <Route path="/emploi-du-temps" element={<EmploiDuTemps />} />
+	      <Route path="/admin/planification" element={<Planification />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </Router>

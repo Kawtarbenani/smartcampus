@@ -20,6 +20,8 @@ public class PlanificationService {
     private final SalleRepository salleRepository;
     private final ModuleRepository moduleRepository;
     private final EnseignantRepository enseignantRepository;
+    private final UserRepository userRepository;
+    private final EtudiantRepository etudiantRepository;
 
     // --- SALLES ---
     public List<Salle> getAllSalles() {
@@ -95,5 +97,29 @@ public class PlanificationService {
                 .salleCode(s.getSalle().getCode())
                 .salleNom(s.getSalle().getNom())
                 .build();
+    }
+
+    public List<SeanceResponse> getEmploiDuTempsEnseignant(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Enseignant introuvable"));
+        return seanceRepository.findByEnseignantIdOrderByDateSeanceAscHeureDebutAsc(user.getId())
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    public List<SeanceResponse> getEmploiDuTempsEtudiant(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Étudiant introuvable"));
+        Etudiant etudiant = etudiantRepository.findById(user.getId())
+                .orElseThrow(() -> new IllegalArgumentException("Fiche étudiant introuvable"));
+
+        if (etudiant.getFiliere() == null) {
+            return List.of();
+        }
+        return seanceRepository.findByModuleFiliereIdOrderByDateSeanceAscHeureDebutAsc(etudiant.getFiliere().getId())
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 }
