@@ -33,4 +33,8 @@ public interface SeanceRepository extends JpaRepository<Seance, Long> {
                                     @Param("dateSeance") LocalDate dateSeance,
                                     @Param("heureDebut") LocalTime heureDebut,
                                     @Param("heureFin") LocalTime heureFin);
+
+    java.util.List<Seance> findByEnseignantIdOrderByDateSeanceAscHeureDebutAsc(Long enseignantId);
+
+    java.util.List<Seance> findByModuleFiliereIdOrderByDateSeanceAscHeureDebutAsc(Long filiereId);
 }
