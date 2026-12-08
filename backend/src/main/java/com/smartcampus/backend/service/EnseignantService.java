@@ -7,6 +7,7 @@ import com.smartcampus.backend.Repository.UserRepository;
 import com.smartcampus.backend.dto.*;
 import com.smartcampus.backend.entity.*;
 import com.smartcampus.backend.entity.Module;
+import com.smartcampus.backend.Repository.EtudiantRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,6 +24,7 @@ public class EnseignantService {
     private final ModuleRepository moduleRepository;
     private final AffectationRepository affectationRepository;
     private final PasswordEncoder passwordEncoder;
+    private final EtudiantRepository etudiantRepository;
 
     // --- ENSEIGNANTS ---
     public List<EnseignantResponse> getAllEnseignants() {
@@ -136,6 +138,33 @@ public class EnseignantService {
                         .filiereNom(a.getModule().getFiliere().getNom())
                         .semestreCode(a.getModule().getSemestre().getCode())
                         .anneeUniversitaire(a.getAnneeUniversitaire())
+                        .build())
+                .toList();
+    }
+    public List<EtudiantResponse> getEtudiantsByModule(String email, Long moduleId) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable"));
+
+        boolean estAffecte = affectationRepository.findByEnseignantId(user.getId()).stream()
+                .anyMatch(a -> a.getModule().getId().equals(moduleId));
+        if (!estAffecte) {
+            throw new IllegalArgumentException("Module non affecté à cet enseignant");
+        }
+
+        Module module = moduleRepository.findById(moduleId)
+                .orElseThrow(() -> new IllegalArgumentException("Module introuvable"));
+
+        return etudiantRepository.searchEtudiants(null, module.getFiliere().getId()).stream()
+                .map(e -> EtudiantResponse.builder()
+                        .id(e.getId())
+                        .nom(e.getUser().getNom())
+                        .prenom(e.getUser().getPrenom())
+                        .email(e.getUser().getEmail())
+                        .matricule(e.getMatricule())
+                        .annee(e.getAnnee())
+                        .filiereId(e.getFiliere().getId())
+                        .filiereCode(e.getFiliere().getCode())
+                        .filiereNom(e.getFiliere().getNom())
                         .build())
                 .toList();
     }

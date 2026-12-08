@@ -6,6 +6,7 @@ import com.smartcampus.backend.dto.NoteResponse;
 import com.smartcampus.backend.dto.SeanceResponse;
 import com.smartcampus.backend.service.EnseignantService;
 import com.smartcampus.backend.service.NoteService;
+import com.smartcampus.backend.dto.EtudiantResponse;
 import com.smartcampus.backend.service.PlanificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -40,5 +41,9 @@ public class EnseignantController {
     @GetMapping("/emploi-du-temps")
     public List<SeanceResponse> getMonEmploiDuTemps(Authentication authentication) {
         return planificationService.getEmploiDuTempsEnseignant(authentication.getName());
+    }
+    @GetMapping("/modules/{moduleId}/etudiants")
+    public List<EtudiantResponse> getEtudiantsByModule(Authentication authentication, @PathVariable Long moduleId) {
+        return enseignantService.getEtudiantsByModule(authentication.getName(), moduleId);
     }
 }
