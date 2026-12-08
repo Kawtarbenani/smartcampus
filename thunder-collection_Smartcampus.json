@@ -1,0 +1,465 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "Smartcampus",
+    "collectionId": "85687032-82ee-4389-8cb3-863075723a0c",
+    "dateExported": "2026-12-08T18:22:32.231Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "a29113a5-0baf-4030-967b-d60c5ba0df66",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/etudiant/emploi-du-temps",
+            "url": "http://localhost:8081/api/etudiant/emploi-du-temps",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-08T18:14:49.723Z",
+            "modified": "2026-12-08T18:14:49.723Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2NTU5MDUxLCJleHAiOjE3OTY2NDU0NTF9.12SeS6O1CgWXo6R7LbeNyVQ0yCMM-W0bGaxYmtX8I04XsAzSIh6vfKDN8R4XRaA5"
+                }
+            ]
+        },
+        {
+            "_id": "056ee3fc-428b-4c20-804c-84feaf9646fb",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/auth/login",
+            "url": "http://localhost:8081/api/auth/login",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-08T18:19:47.167Z",
+            "modified": "2026-12-08T18:19:47.167Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"email\": \"admin@smartcampus.tn\",",
+                    "  \"password\": \"admin123\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "1db41872-bffc-4a3b-b847-36da944f5415",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/enseignant/emploi-du-temps",
+            "url": "http://localhost:8081/api/enseignant/emploi-du-temps",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-08T18:19:56.518Z",
+            "modified": "2026-12-08T18:19:56.518Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiRU5TRUlHTkFOVCIsIm5vbSI6IkFsYW1pIiwicHJlbm9tIjoiS2FyaW0iLCJzdWIiOiJrLmFsYW1pQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2NTU4ODkxLCJleHAiOjE3OTY2NDUyOTF9.yhEiwqRouFK4GGvTI93-VBv5KUqUOzYkv1u5ffXmer-hWx0Vtk6RlRq95NDLFr5R"
+                }
+            ]
+        },
+        {
+            "_id": "7dcdf324-325f-4213-b9cb-c999f1987a2b",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/enseignant/notes",
+            "url": "http://localhost:8081/api/enseignant/notes",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-08T18:20:10.119Z",
+            "modified": "2026-12-08T18:20:10.119Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiRU5TRUlHTkFOVCIsIm5vbSI6IkFsYW1pIiwicHJlbm9tIjoiS2FyaW0iLCJzdWIiOiJrLmFsYW1pQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2NDIyNzc5LCJleHAiOjE3OTY1MDkxNzl9.lAT4rDmTqec3vTHjq1o_rZ5KW9YMcK9yzRWn14ztGIPXW2mFTdbdWYo5UcpyV3iq"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"etudiantId\": 2,\r",
+                    "  \"moduleId\": 2,\r",
+                    "  \"noteCc\": 25.0,\r",
+                    "  \"noteExamen\": 16.0\r",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "6613a0fd-53aa-4e85-a3b3-30bd97512acc",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/etudiant/notes",
+            "url": "http://localhost:8081/api/etudiant/notes",
+            "method": "GET",
+            "sortNum": 50000,
+            "created": "2026-12-08T18:20:18.143Z",
+            "modified": "2026-12-08T18:20:18.143Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiRVRVRElBTlQiLCJub20iOiJCZW5hbGkiLCJwcmVub20iOiJTYXJhIiwic3ViIjoic2FyYS5iZW5hbGlAc21hcnRjYW1wdXMudG4iLCJpYXQiOjE3OTY0MjI0ODksImV4cCI6MTc5NjUwODg4OX0.6QpkZCjjXzLoaCl7kLZACP8RRUouJbpFNtuYJhNVZcK-C_lka1g4CAgzU0yxog59"
+                }
+            ]
+        },
+        {
+            "_id": "56e1c184-1338-4c94-89a8-55c06c4bf27f",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/etudiant/deliberations",
+            "url": "http://localhost:8081/api/etudiant/deliberations",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-12-08T18:20:29.450Z",
+            "modified": "2026-12-08T18:20:29.450Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiRVRVRElBTlQiLCJub20iOiJCZW5hbGkiLCJwcmVub20iOiJTYXJhIiwic3ViIjoic2FyYS5iZW5hbGlAc21hcnRjYW1wdXMudG4iLCJpYXQiOjE3OTY0MjI0ODksImV4cCI6MTc5NjUwODg4OX0.6QpkZCjjXzLoaCl7kLZACP8RRUouJbpFNtuYJhNVZcK-C_lka1g4CAgzU0yxog59"
+                }
+            ]
+        },
+        {
+            "_id": "48c5aad4-1535-485a-832b-a09c51abf5a4",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/seances/1",
+            "url": "http://localhost:8081/api/admin/seances/1",
+            "method": "DELETE",
+            "sortNum": 70000,
+            "created": "2026-12-08T18:20:39.119Z",
+            "modified": "2026-12-08T18:20:39.119Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "623678fd-dbe4-4b41-8dcb-08ea050120f0",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/seances",
+            "url": "http://localhost:8081/api/admin/seances",
+            "method": "GET",
+            "sortNum": 80000,
+            "created": "2026-12-08T18:20:45.799Z",
+            "modified": "2026-12-08T18:20:45.799Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "4373ba68-899d-4913-8e8f-d977ab6f4d41",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/seances",
+            "url": "http://localhost:8081/api/admin/seances",
+            "method": "POST",
+            "sortNum": 90000,
+            "created": "2026-12-08T18:20:55.067Z",
+            "modified": "2026-12-08T18:20:55.067Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"dateSeance\": \"2026-12-10\",\r",
+                    "  \"heureDebut\": \"08:30\",\r",
+                    "  \"heureFin\": \"10:30\",\r",
+                    "  \"groupe\": \"ILSI-4A-G1\",\r",
+                    "  \"moduleId\": 2,\r",
+                    "  \"enseignantId\": 3,\r",
+                    "  \"salleId\": 1\r",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "17f29057-784f-4bc1-94fa-8f572df44e34",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/salles",
+            "url": "http://localhost:8081/api/admin/salles",
+            "method": "GET",
+            "sortNum": 100000,
+            "created": "2026-12-08T18:21:05.740Z",
+            "modified": "2026-12-08T18:21:05.740Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "d0db9239-7bf4-4571-b533-b051a6e66466",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "https://www.thunderclient.com/welcome",
+            "url": "http://localhost:8081/api/etudiant/fiche",
+            "method": "GET",
+            "sortNum": 110000,
+            "created": "2026-12-08T18:21:12.228Z",
+            "modified": "2026-12-08T18:21:12.228Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "591f36cb-772f-42e3-ae63-8704a94795dc",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/enseignants",
+            "url": "http://localhost:8081/api/admin/enseignants",
+            "method": "GET",
+            "sortNum": 120000,
+            "created": "2026-12-08T18:21:18.731Z",
+            "modified": "2026-12-08T18:21:18.731Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "8af8a866-8a77-475c-b2be-c44f88ee90e1",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/enseignant/modules",
+            "url": "http://localhost:8081/api/enseignant/modules",
+            "method": "GET",
+            "sortNum": 130000,
+            "created": "2026-12-08T18:21:26.039Z",
+            "modified": "2026-12-08T18:21:26.039Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "d63ecee4-8960-41cc-b540-6fea600c77af",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/etudiants",
+            "url": "http://localhost:8081/api/admin/etudiants",
+            "method": "GET",
+            "sortNum": 140000,
+            "created": "2026-12-08T18:21:33.246Z",
+            "modified": "2026-12-08T18:21:33.246Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "c30123c7-a9f9-461b-9a1f-3c8074f0d46c",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/dashboard",
+            "url": "http://localhost:8081/api/admin/dashboard",
+            "method": "GET",
+            "sortNum": 150000,
+            "created": "2026-12-08T18:21:41.852Z",
+            "modified": "2026-12-08T18:21:41.852Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "5febafbd-2a99-4a79-8fec-05426809c1f2",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/affectations",
+            "url": "http://localhost:8081/api/admin/affectations",
+            "method": "GET",
+            "sortNum": 160000,
+            "created": "2026-12-08T18:21:48.774Z",
+            "modified": "2026-12-08T18:21:48.774Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "e2baea9e-4803-4b7e-96fe-d5c3d1411734",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/modules",
+            "url": "http://localhost:8081/api/admin/modules",
+            "method": "GET",
+            "sortNum": 170000,
+            "created": "2026-12-08T18:21:56.365Z",
+            "modified": "2026-12-08T18:21:56.365Z",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk2Mzk3OTAwLCJleHAiOjE3OTY0ODQzMDB9.7VyICsvuaWDTfbKbXnUwGUOY8v1hWeJjIQs7HSNG28dQVwr-XHxw-zPZwGk6mXTd"
+                }
+            ]
+        },
+        {
+            "_id": "603dcfeb-39cb-47be-8847-22636d91d9da",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/etudiants",
+            "url": "http://localhost:8081/api/admin/etudiants",
+            "method": "POST",
+            "sortNum": 180000,
+            "created": "2026-12-08T18:22:03.443Z",
+            "modified": "2026-12-08T18:22:03.443Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk1ODk1NDE5LCJleHAiOjE3OTU5ODE4MTl9.K3f3UWqiKmpikrlw8yFfhc1FFsNBnU6-OQ3oJ4xQ29CtPyWF7Y1L-doK5qSm5Gyz"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"nom\": \"Benali\",",
+                    "  \"prenom\": \"Sara\",",
+                    "  \"email\": \"sara.benali@smartcampus.tn\",",
+                    "  \"password\": \"pass123\",",
+                    "  \"matricule\": \"ETU-2026-001\",",
+                    "  \"annee\": 4,",
+                    "  \"filiereId\": 1",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "c2e26d54-d3f1-445c-93bb-96a4afb4798e",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/affectations",
+            "url": "http://localhost:8081/api/admin/affectations",
+            "method": "POST",
+            "sortNum": 190000,
+            "created": "2026-12-08T18:22:10.830Z",
+            "modified": "2026-12-08T18:22:10.830Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk1ODk1NDE5LCJleHAiOjE3OTU5ODE4MTl9.K3f3UWqiKmpikrlw8yFfhc1FFsNBnU6-OQ3oJ4xQ29CtPyWF7Y1L-doK5qSm5Gyz"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"enseignantId\": 3,",
+                    "  \"moduleId\": 2,",
+                    "  \"anneeUniversitaire\": \"2026-2027\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "fde58ecb-7aa3-4ea7-bf53-851f4ee086a6",
+            "colId": "85687032-82ee-4389-8cb3-863075723a0c",
+            "containerId": "",
+            "name": "http://localhost:8081/api/admin/filieres",
+            "url": "http://localhost:8081/api/admin/filieres",
+            "method": "POST",
+            "sortNum": 200000,
+            "created": "2026-12-08T18:22:18.134Z",
+            "modified": "2026-12-08T18:22:18.134Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IlN5c3RlbSIsInN1YiI6ImFkbWluQHNtYXJ0Y2FtcHVzLnRuIiwiaWF0IjoxNzk1ODk1NDE5LCJleHAiOjE3OTU5ODE4MTl9.K3f3UWqiKmpikrlw8yFfhc1FFsNBnU6-OQ3oJ4xQ29CtPyWF7Y1L-doK5qSm5Gyz"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"code\": \"ILSI\",",
+                    "  \"nom\": \"Ingénierie Logicielle et Systèmes d'Information\",",
+                    "  \"description\": \"4ème année génie informatique\"",
+                    "}"
+                ],
+                "form": []
+            }
+        }
+    ],
+    "ref": "DUjBD55s23AT4uzU0oYVeeyQNO7bFNlBjfgS0LITNPSDhOadNozvlnfHkGP_eRN2_iTuHZ7T96NChAWfsVR6FQ"
+}

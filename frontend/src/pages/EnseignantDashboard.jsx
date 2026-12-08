@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Container, Typography, Grid, Paper, Table, TableBody,
-  TableCell, TableHead, TableRow, Alert, Chip
+  TableCell, TableHead, TableRow, Alert, Chip, Button
 } from '@mui/material';
 import { enseignantService } from '../services/enseignantService';
 
 export default function EnseignantDashboard() {
   const [modules, setModules] = useState([]);
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     enseignantService.getMesModules()
@@ -56,12 +58,13 @@ export default function EnseignantDashboard() {
             <TableCell>Crédits</TableCell>
             <TableCell>Volume Horaire</TableCell>
             <TableCell>Année</TableCell>
+            <TableCell align="right">Actions</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {modules.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={7} align="center">Aucun module assigné pour le moment.</TableCell>
+              <TableCell colSpan={8} align="center">Aucun module assigné pour le moment.</TableCell>
             </TableRow>
           ) : (
             modules.map(m => (
@@ -73,6 +76,15 @@ export default function EnseignantDashboard() {
                 <TableCell>{m.credits}</TableCell>
                 <TableCell>{m.volumeHoraire} h</TableCell>
                 <TableCell>{m.anneeUniversitaire}</TableCell>
+                <TableCell align="right">
+                  <Button
+                    variant="contained"
+                    size="small"
+                    onClick={() => navigate(`/enseignant/modules/${m.moduleId}/notes`)}
+                  >
+                    Saisir les notes
+                  </Button>
+                </TableCell>
               </TableRow>
             ))
           )}
