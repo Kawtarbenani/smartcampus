@@ -23,4 +23,12 @@ export const etudiantService = {
   getMaFiche: () =>
     axios.get('http://localhost:8081/api/etudiant/fiche', getAuthHeaders())
       .then(r => r.data),
+
+  getMesNotes: () =>
+    axios.get('http://localhost:8081/api/etudiant/notes', getAuthHeaders())
+      .then(r => r.data),
+
+  getMesDeliberations: () =>
+    axios.get('http://localhost:8081/api/etudiant/deliberations', getAuthHeaders())
+      .then(r => r.data),
 };
