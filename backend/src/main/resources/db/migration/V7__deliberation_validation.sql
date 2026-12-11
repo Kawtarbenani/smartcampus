@@ -1,0 +1,3 @@
+ALTER TABLE deliberation
+    ADD COLUMN validee BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN date_validation DATETIME NULL;

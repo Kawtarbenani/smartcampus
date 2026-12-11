@@ -10,6 +10,7 @@ import Planification from './pages/Planification';
 import EmploiDuTemps from './pages/EmploiDuTemps';
 import SaisieNotes from './pages/SaisieNotes';
 import EtudiantNotes from './pages/EtudiantNotes';
+import AdminDeliberations from './pages/AdminDeliberations';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
 	      <Route path="/admin/planification" element={<Planification />} />
         <Route path="/enseignant/modules/:moduleId/notes" element={<SaisieNotes />} />
         <Route path="/etudiant/notes" element={<EtudiantNotes />} />
+        <Route path="/admin/deliberations" element={<AdminDeliberations />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </Router>
