@@ -8,4 +8,5 @@ public interface DeliberationRepository extends JpaRepository<Deliberation, Long
     Optional<Deliberation> findByEtudiantIdAndSemestreId(Long etudiantId, Long
             semestreId);
     List<Deliberation> findByEtudiantId(Long etudiantId);
+    List<Deliberation> findBySemestreId(Long semestreId);
 }

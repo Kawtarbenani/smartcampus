@@ -27,4 +27,11 @@ public class Deliberation {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "semestre_id", nullable = false)
     private Semestre semestre;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private Boolean validee = false;
+
+    @Column(name = "date_validation")
+    private java.time.LocalDateTime dateValidation;
 }

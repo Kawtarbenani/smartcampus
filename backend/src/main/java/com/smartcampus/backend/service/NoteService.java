@@ -131,4 +131,45 @@ public class NoteService {
                 .moyenneModule(n.getMoyenneModule())
                 .build();
     }
+
+    public List<DeliberationResponse> getDeliberationsBySemestre(Long semestreId) {
+        return deliberationRepository.findBySemestreId(semestreId).stream()
+                .map(this::toDeliberationResponse)
+                .toList();
+    }
+
+    @Transactional
+    public List<DeliberationResponse> validerSemestre(Long semestreId) {
+        List<Deliberation> delibs = deliberationRepository.findBySemestreId(semestreId);
+        if (delibs.isEmpty()) {
+            throw new IllegalArgumentException("Aucune délibération trouvée pour ce semestre.");
+        }
+
+        java.time.LocalDateTime now = java.time.LocalDateTime.now();
+        for (Deliberation d : delibs) {
+            d.setValidee(true);
+            d.setDateValidation(now);
+        }
+
+        return deliberationRepository.saveAll(delibs).stream()
+                .map(this::toDeliberationResponse)
+                .toList();
+    }
+
+    private DeliberationResponse toDeliberationResponse(Deliberation d) {
+        return DeliberationResponse.builder()
+                .id(d.getId())
+                .etudiantId(d.getEtudiant().getId())
+                .etudiantMatricule(d.getEtudiant().getMatricule())
+                .etudiantNomComplet(d.getEtudiant().getUser().getPrenom() + " " + d.getEtudiant().getUser().getNom())
+                .filiereCode(d.getEtudiant().getFiliere() != null ? d.getEtudiant().getFiliere().getCode() : "-")
+                .semestreCode(d.getSemestre().getCode())
+                .semestreLibelle(d.getSemestre().getLibelle())
+                .anneeUniversitaire(d.getSemestre().getAnneeUniversitaire())
+                .moyenneGenerale(d.getMoyenneGenerale())
+                .statut(d.getStatut())
+                .validee(d.getValidee())
+                .dateValidation(d.getDateValidation())
+                .build();
+    }
 }
