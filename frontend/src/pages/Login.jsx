@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Container,
   Box,
@@ -19,6 +20,7 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,7 +30,10 @@ export default function Login() {
     try {
       const data = await authService.login(email, password);
       setSuccess(true);
-      console.log('Connexion réussie ! Token reçu :', data.token);
+
+      if (data.role === 'ADMIN') navigate('/admin/dashboard');
+      else if (data.role === 'ENSEIGNANT') navigate('/enseignant/dashboard');
+      else if (data.role === 'ETUDIANT') navigate('/etudiant/dashboard');
     } catch (err) {
       setError('Identifiants incorrects. Veuillez vérifier votre email et mot de passe.');
     } finally {
