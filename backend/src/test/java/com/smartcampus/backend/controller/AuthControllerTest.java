@@ -1,5 +1,7 @@
 package com.smartcampus.backend.controller;
 
+import com.smartcampus.backend.Repository.EnseignantRepository;
+import com.smartcampus.backend.Repository.EtudiantRepository;
 import com.smartcampus.backend.Repository.UserRepository;
 import com.smartcampus.backend.dto.AuthResponse;
 import com.smartcampus.backend.dto.LoginRequest;
@@ -29,10 +31,18 @@ class AuthControllerTest {
     private UserRepository userRepository;
 
     @Autowired
+    private EnseignantRepository enseignantRepository;
+
+    @Autowired
+    private EtudiantRepository etudiantRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @BeforeEach
     void setUp() {
+        enseignantRepository.deleteAll();
+        etudiantRepository.deleteAll();
         userRepository.deleteAll();
         User testUser = User.builder()
                 .nom("Benali")
