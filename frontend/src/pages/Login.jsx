@@ -1,109 +1,127 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Container,
-  Box,
-  Typography,
-  TextField,
-  Button,
-  Paper,
-  Alert,
-  CircularProgress
+  Box, TextField, Button, Typography, Alert, CircularProgress, Avatar
 } from '@mui/material';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import Avatar from '@mui/material/Avatar';
 import { authService } from '../services/authService';
+import campusImg from '../assets/ensam-campus.jpeg';
+import { PRIMARY_MAIN, TEXT_PRIMARY, TEXT_SECONDARY, BORDER_LIGHT } from '../theme';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
     setLoading(true);
-
+    setError('');
     try {
       const data = await authService.login(email, password);
-      setSuccess(true);
+      localStorage.setItem('user', JSON.stringify(data));
+      localStorage.setItem('token', data.token);
 
-      if (data.role === 'ADMIN') navigate('/admin/dashboard');
+      if (data.role === 'ADMIN') navigate('/admin/etudiants');
       else if (data.role === 'ENSEIGNANT') navigate('/enseignant/dashboard');
-      else if (data.role === 'ETUDIANT') navigate('/etudiant/dashboard');
-    } catch (err) {
-      setError('Identifiants incorrects. Veuillez vérifier votre email et mot de passe.');
+      else navigate('/etudiant/fiche');
+    } catch {
+      setError('Identifiants incorrects.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <Container component="main" maxWidth="xs">
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#FFFFFF' }}>
+      {/* Colonne gauche : Formulaire de connexion */}
       <Box
         sx={{
-          marginTop: 10,
+          width: { xs: '100%', md: '440px' },
+          flexShrink: 0,
+          p: { xs: 3, sm: 5 },
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
+          justifyContent: 'space-between',
+          borderRight: { md: `1px solid ${BORDER_LIGHT}` },
         }}
       >
-        <Paper elevation={4} sx={{ padding: 4, width: '100%', borderRadius: 3 }}>
-          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 2 }}>
-            <Avatar sx={{ m: 1, bgcolor: 'primary.main' }}>
-              <LockOutlinedIcon />
-            </Avatar>
-            <Typography component="h1" variant="h5" fontWeight="bold" sx={{ color: '#000000' }}>
+        {/* Logo ENSAM / SmartCampus */}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <Avatar sx={{ bgcolor: PRIMARY_MAIN, width: 40, height: 40, fontWeight: 700 }}>
+            SC
+          </Avatar>
+          <Box>
+            <Typography variant="h6" fontWeight={700} color={PRIMARY_MAIN} lineHeight={1.1}>
               SmartCampus
             </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Connectez-vous à votre espace
+            <Typography variant="caption" color={TEXT_SECONDARY}>
+              ENSAM Meknès • Université Moulay Ismaïl
             </Typography>
           </Box>
+        </Box>
+
+        {/* Formulaire */}
+        <Box component="form" onSubmit={handleSubmit} sx={{ my: 4 }}>
+          <Typography variant="h4" fontWeight={700} color={TEXT_PRIMARY} gutterBottom>
+            Bienvenue
+          </Typography>
+          <Typography variant="body2" color={TEXT_SECONDARY} sx={{ mb: 3 }}>
+            Connectez-vous à votre portail universitaire
+          </Typography>
 
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-          {success && <Alert severity="success" sx={{ mb: 2 }}>Connexion réussie ! Token stocké.</Alert>}
 
-          <Box component="form" onSubmit={handleSubmit} noValidate>
-            <TextField
-              margin="normal"
-              required
-              fullWidth
-              id="email"
-              label="Adresse Email"
-              name="email"
-              autoComplete="email"
-              autoFocus
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <TextField
-              margin="normal"
-              required
-              fullWidth
-              name="password"
-              label="Mot de passe"
-              type="password"
-              id="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            <Button
-              type="submit"
-              fullWidth
-              variant="contained"
-              disabled={loading}
-              sx={{ mt: 3, mb: 2, py: 1.2, fontWeight: 'bold' }}
-            >
-              {loading ? <CircularProgress size={24} color="inherit" /> : 'Se connecter'}
-            </Button>
-          </Box>
-        </Paper>
+          <TextField
+            label="Adresse Email"
+            type="email"
+            fullWidth
+            required
+            margin="normal"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="prenom.nom@smartcampus.tn"
+          />
+
+          <TextField
+            label="Mot de passe"
+            type="password"
+            fullWidth
+            required
+            margin="normal"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <Button
+            type="submit"
+            variant="contained"
+            fullWidth
+            size="large"
+            disabled={loading}
+            sx={{ mt: 3, py: 1.4, bgcolor: PRIMARY_MAIN, '&:hover': { bgcolor: '#00523C' } }}
+          >
+            {loading ? <CircularProgress size={24} color="inherit" /> : 'Se connecter'}
+          </Button>
+        </Box>
+
+        {/* Pied de page */}
+        <Typography variant="caption" color={TEXT_SECONDARY}>
+          © 2026 ENSAM Meknès • SmartCampus
+        </Typography>
       </Box>
-    </Container>
+
+      {/* Colonne droite : Image ENSAM Meknès */}
+      <Box
+        sx={{
+          flexGrow: 1,
+          display: { xs: 'none', md: 'block' },
+          backgroundImage: `url(${campusImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      />
+    </Box>
   );
 }
