@@ -1,8 +1,9 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import {
   Box, Drawer, AppBar, Toolbar, Typography, List, ListItemButton,
-  ListItemText, Button, Avatar, Divider, Chip
+  ListItemText, Button, Divider, Chip
 } from '@mui/material';
+import logoImg from '../assets/LOGO.png';
 import { PRIMARY_MAIN, BG_DEFAULT, BORDER_LIGHT, TEXT_PRIMARY, TEXT_SECONDARY } from '../theme';
 
 const DRAWER_WIDTH = 240;
@@ -56,18 +57,14 @@ export default function Layout() {
           },
         }}
       >
-        <Box sx={{ p: 2.5, display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          <Avatar sx={{ bgcolor: PRIMARY_MAIN, width: 36, height: 36, fontSize: 16, fontWeight: 700 }}>
-            SC
-          </Avatar>
-          <Box>
-            <Typography variant="subtitle1" fontWeight={700} color={PRIMARY_MAIN} lineHeight={1.1}>
-              SmartCampus
-            </Typography>
-            <Typography variant="caption" color={TEXT_SECONDARY}>
-              ENSAM Meknès
-            </Typography>
-          </Box>
+        {/* Logo SmartCampus dans la Sidebar */}
+        <Box sx={{ p: 2, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <Box
+            component="img"
+            src={logoImg}
+            alt="SmartCampus"
+            sx={{ width: '100%', maxHeight: 95, objectFit: 'contain' }}
+          />
         </Box>
 
         <Divider />
@@ -105,7 +102,7 @@ export default function Layout() {
         </Box>
       </Drawer>
 
-      {/* Zone principale (Topbar + Contenu de la page) */}
+      {/* Zone principale */}
       <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
         <AppBar
           position="static"
@@ -121,7 +118,7 @@ export default function Layout() {
         >
           <Toolbar sx={{ justifyContent: 'space-between' }}>
             <Typography variant="subtitle2" color={TEXT_SECONDARY}>
-              Portail Universitaire SmartCampus
+              SmartCampus — Portail Universitaire
             </Typography>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
               {user.email && (
@@ -140,7 +137,6 @@ export default function Layout() {
           </Toolbar>
         </AppBar>
 
-        {/* Ici s'affiche automatiquement la page active */}
         <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
           <Outlet />
         </Box>
