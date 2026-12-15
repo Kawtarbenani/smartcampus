@@ -1,0 +1,186 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 5780 >>
+stream
+q 0.930 0.960 1.000 rg 50 728 495 64 re f Q
+q 0.100 0.460 0.820 RG 2.5 w 50 728 m 545 728 l S Q
+BT /F2 9.5 Tf 0.100 0.460 0.820 rg 62 774 Td (SMARTCAMPUS - DOCUMENTATION USER STORY) Tj ET
+BT /F2 15 Tf 0.060 0.090 0.160 rg 62 754 Td (SMAR-31 : Tableaux de bord specifiques \(Admin, Prof, Etudiant\)) Tj ET
+BT /F1 9.5 Tf 0.300 0.350 0.450 rg 62 737 Td (Branche : feature/SMAR-31-tableaux-de-bord   |   Stack : Spring Boot & React \(MUI\)) Tj ET
+BT /F2 13 Tf 0.100 0.460 0.820 rg 50 698 Td (1. Presentation & Objectif) Tj ET
+q 0.800 0.850 0.900 RG 0.8 w 50 693 m 545 693 l S Q
+BT /F1 10 Tf 0.120 0.160 0.230 rg 50 678 Td (Cette user story fournit a chaque profil utilisateur \(ADMIN, ENSEIGNANT, ETUDIANT\) un tableau) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 50 664 Td (de bord dedie des la connexion, securise l'acces aux routes frontend par role et unifie la) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 50 650 Td (navigation via un layout commun.) Tj ET
+BT /F2 13 Tf 0.100 0.460 0.820 rg 50 625 Td (2. Fonctionnalites implementees) Tj ET
+q 0.800 0.850 0.900 RG 0.8 w 50 620 m 545 620 l S Q
+BT /F2 11 Tf 0.060 0.090 0.160 rg 50 601 Td (2.1 Authentification, Redirection & Layout commun) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 62 585 Td (- Redirection post-connexion \(Login.jsx\) : ADMIN -> /admin/dashboard, ENSEIGNANT ->) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 571 Td (/enseignant/dashboard, ETUDIANT -> /etudiant/dashboard.) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 62 557 Td (- Protection des routes \(ProtectedRoute.jsx\) : Verifie la presence du token JWT et controle) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 543 Td (que user.role figure dans allowedRoles.) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 62 529 Td (- Layout commun \(DashboardLayout.jsx\) : Barre superieure \(email, role, bouton Deconnexion\)) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 515 Td (et menu lateral dynamique selon le role.) Tj ET
+BT /F2 11 Tf 0.060 0.090 0.160 rg 50 497 Td (2.2 Tableau de bord Administrateur) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 62 481 Td (- Backend \(AdminController.java\) : Endpoint GET /api/admin/dashboard protege par) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 467 Td (@PreAuthorize\("hasRole\('ADMIN'\)"\), retournant AdminDashboardResponse \(totalEtudiants,) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 453 Td (totalEnseignants, totalFilieres, totalModules, totalSeances, totalSalles,) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 439 Td (totalDeliberations\).) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 62 425 Td (- Frontend \(AdminDashboard.jsx\) : Consomme adminService.getDashboardStats\(\) et affiche des) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 411 Td (cartes KPI cliquables ainsi que des acces rapides vers Formations, Etudiants, Enseignants,) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 397 Td (Planification et Deliberations.) Tj ET
+BT /F2 11 Tf 0.060 0.090 0.160 rg 50 379 Td (2.3 Tableau de bord Enseignant) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 62 363 Td (- Page \(EnseignantDashboard.jsx\) : Affiche les modules assignes \(GET) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 349 Td (/api/enseignant/modules\), le volume horaire total, le total de credits, le bouton d'acces a) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 335 Td (la saisie des notes et l'apercu des prochaines seances \(GET) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 321 Td (/api/enseignant/emploi-du-temps\).) Tj ET
+BT /F2 11 Tf 0.060 0.090 0.160 rg 50 303 Td (2.4 Tableau de bord Etudiant) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 62 287 Td (- Page \(EtudiantDashboard.jsx\) : Affiche la fiche d'identite \(GET /api/etudiant/fiche\), les) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 273 Td (compteurs de synthese, les dernieres notes \(GET /api/etudiant/notes\), le statut de) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 259 Td (deliberation \(GET /api/etudiant/deliberations\) et l'apercu de l'emploi du temps \(GET) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 245 Td (/api/etudiant/emploi-du-temps\).) Tj ET
+BT /F2 13 Tf 0.100 0.460 0.820 rg 50 223 Td (3. Fichiers crees et modifies) Tj ET
+q 0.800 0.850 0.900 RG 0.8 w 50 218 m 545 218 l S Q
+BT /F2 11 Tf 0.060 0.090 0.160 rg 50 199 Td (Backend \(backend/src/...\)) Tj ET
+q 0.930 0.960 1.000 rg 50 179 495 18 re f Q
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 55 184 Td (Type) Tj ET
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 125 184 Td (Fichier) Tj ET
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 320 184 Td (Role) Tj ET
+q 0.750 0.800 0.880 RG 0.7 w 50 179 m 545 179 l S Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 166 Td (DTO) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 166 Td (dto/AdminDashboardResponse.java) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 166 Td (Modele JSON des statistiques Admin) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 161 m 545 161 l S Q
+q 0.970 0.980 0.990 rg 50 143 495 18 re f Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 148 Td (Controller) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 148 Td (controller/AdminController.java) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 148 Td (Endpoint GET /api/admin/dashboard) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 143 m 545 143 l S Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 130 Td (Config) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 130 Td (config/DataInitializer.java) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 130 Td (Initialisation des 3 comptes de test) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 125 m 545 125 l S Q
+q 0.970 0.980 0.990 rg 50 107 495 18 re f Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 112 Td (Test) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 112 Td (controller/AuthControllerTest.java) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 112 Td (Nettoyage Enseignant/Etudiant avant User) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 107 m 545 107 l S Q
+BT /F2 11 Tf 0.060 0.090 0.160 rg 50 81 Td (Frontend \(frontend/src/...\)) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 4783 >>
+stream
+q 0.930 0.960 1.000 rg 50 776 495 18 re f Q
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 55 781 Td (Type) Tj ET
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 125 781 Td (Fichier) Tj ET
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 320 781 Td (Role) Tj ET
+q 0.750 0.800 0.880 RG 0.7 w 50 776 m 545 776 l S Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 763 Td (Service) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 763 Td (services/adminService.js) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 763 Td (Appel API /api/admin/dashboard) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 758 m 545 758 l S Q
+q 0.970 0.980 0.990 rg 50 740 495 18 re f Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 745 Td (Composant) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 745 Td (components/ProtectedRoute.jsx) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 745 Td (Garde de routes par role) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 740 m 545 740 l S Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 727 Td (Composant) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 727 Td (components/DashboardLayout.jsx) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 727 Td (AppBar, deconnexion et menu lateral) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 722 m 545 722 l S Q
+q 0.970 0.980 0.990 rg 50 704 495 18 re f Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 709 Td (Page) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 709 Td (pages/Login.jsx) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 709 Td (Redirection automatique selon le role) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 704 m 545 704 l S Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 691 Td (Page) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 691 Td (pages/AdminDashboard.jsx) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 691 Td (Tableau de bord Administrateur) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 686 m 545 686 l S Q
+q 0.970 0.980 0.990 rg 50 668 495 18 re f Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 673 Td (Page) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 673 Td (pages/EnseignantDashboard.jsx) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 673 Td (Tableau de bord Enseignant enrichi) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 668 m 545 668 l S Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 655 Td (Page) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 655 Td (pages/EtudiantDashboard.jsx) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 655 Td (Tableau de bord Etudiant) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 650 m 545 650 l S Q
+q 0.970 0.980 0.990 rg 50 632 495 18 re f Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 637 Td (Routage) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 125 637 Td (App.jsx) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 320 637 Td (Declaration et protection des routes) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 632 m 545 632 l S Q
+BT /F2 13 Tf 0.100 0.460 0.820 rg 50 602 Td (4. Comptes de test \(DataInitializer.java\)) Tj ET
+q 0.800 0.850 0.900 RG 0.8 w 50 597 m 545 597 l S Q
+q 0.930 0.960 1.000 rg 50 578 495 18 re f Q
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 55 583 Td (Role) Tj ET
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 140 583 Td (Email) Tj ET
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 305 583 Td (Mot de passe) Tj ET
+BT /F2 9.5 Tf 0.120 0.230 0.540 rg 400 583 Td (Route d'atterrissage) Tj ET
+q 0.750 0.800 0.880 RG 0.7 w 50 578 m 545 578 l S Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 565 Td (ADMIN) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 140 565 Td (admin@smartcampus.tn) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 305 565 Td (admin123) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 400 565 Td (/admin/dashboard) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 560 m 545 560 l S Q
+q 0.970 0.980 0.990 rg 50 542 495 18 re f Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 547 Td (ENSEIGNANT) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 140 547 Td (prof@smartcampus.tn) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 305 547 Td (prof123) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 400 547 Td (/enseignant/dashboard) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 542 m 545 542 l S Q
+BT /F1 9 Tf 0.120 0.160 0.230 rg 55 529 Td (ETUDIANT) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 140 529 Td (etudiant@smartcampus.tn) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 305 529 Td (etudiant123) Tj ET
+BT /F1 9 Tf 0.120 0.160 0.230 rg 400 529 Td (/etudiant/dashboard) Tj ET
+q 0.880 0.900 0.940 RG 0.5 w 50 524 m 545 524 l S Q
+BT /F2 13 Tf 0.100 0.460 0.820 rg 50 494 Td (5. Verification et Tests) Tj ET
+q 0.800 0.850 0.900 RG 0.8 w 50 489 m 545 489 l S Q
+q 0.960 0.970 0.980 rg 50 446 495 38 re f Q
+q 0.100 0.460 0.820 RG 2.5 w 50 446 m 50 484 l S Q
+BT /F3 9.5 Tf 0.120 0.160 0.230 rg 60 472 Td (cd backend && .\\mvnw.cmd test) Tj ET
+BT /F3 9.5 Tf 0.120 0.160 0.230 rg 60 458 Td (cd frontend && npm run lint && npm run build) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 62 436 Td (- Tests fonctionnels : Connexion verifiee avec les 3 roles, redirection automatique, menu) Tj ET
+BT /F1 10 Tf 0.120 0.160 0.230 rg 72 422 Td (lateral adapte, blocage des routes non autorisees et deconnexion.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000415 00000 n 
+0000006247 00000 n 
+0000006393 00000 n 
+0000011228 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+11374
+%%EOF

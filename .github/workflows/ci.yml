@@ -19,19 +19,20 @@ jobs:
         java-version: '25'
         distribution: 'temurin'
 
-    - name: Test Backend
+    - name: Test Backend & Check Coverage
       run: |
         cd backend
         chmod +x mvnw
-        ./mvnw test
+        ./mvnw verify
 
     - name: Set up Node.js
       uses: actions/setup-node@v4
       with:
         node-version: '20'
 
-    - name: Build Frontend
+    - name: Build & Test Frontend
       run: |
         cd frontend
         npm install
+        npm run test:coverage
         npm run build
