@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Box, TextField, Button, Typography, Alert, CircularProgress, Avatar
+  Box, TextField, Button, Typography, Alert, CircularProgress
 } from '@mui/material';
 import { authService } from '../services/authService';
+import logoImg from '../assets/LOGO.png';
 import campusImg from '../assets/ensam-campus.jpeg';
 import { PRIMARY_MAIN, TEXT_PRIMARY, TEXT_SECONDARY, BORDER_LIGHT } from '../theme';
 
@@ -35,29 +36,37 @@ export default function Login() {
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#FFFFFF' }}>
-      {/* Colonne gauche : Formulaire de connexion */}
+      {/* Colonne gauche : Petit Logo + Formulaire */}
       <Box
         sx={{
-          width: { xs: '100%', md: '440px' },
+          width: { xs: '100%', md: '380px' },
           flexShrink: 0,
-          p: { xs: 3, sm: 5 },
+          p: { xs: 3, sm: 4 },
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           borderRight: { md: `1px solid ${BORDER_LIGHT}` },
         }}
       >
-        {/* Logo ENSAM / SmartCampus */}
+        {/* Petit Logo SmartCampus sans carré gris */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          <Avatar sx={{ bgcolor: PRIMARY_MAIN, width: 40, height: 40, fontWeight: 700 }}>
-            SC
-          </Avatar>
+          <Box
+            component="img"
+            src={logoImg}
+            alt="SmartCampus"
+            sx={{
+              height: 56,
+              width: 56,
+              objectFit: 'contain',
+              mixBlendMode: 'multiply',
+            }}
+          />
           <Box>
             <Typography variant="h6" fontWeight={700} color={PRIMARY_MAIN} lineHeight={1.1}>
               SmartCampus
             </Typography>
             <Typography variant="caption" color={TEXT_SECONDARY}>
-              ENSAM Meknès • Université Moulay Ismaïl
+              Portail Universitaire
             </Typography>
           </Box>
         </Box>
@@ -108,20 +117,32 @@ export default function Login() {
 
         {/* Pied de page */}
         <Typography variant="caption" color={TEXT_SECONDARY}>
-          © 2026 ENSAM Meknès • SmartCampus
+          © 2026 SmartCampus • Portail Universitaire
         </Typography>
       </Box>
 
-      {/* Colonne droite : Image ENSAM Meknès */}
+      {/* Colonne droite : Grande photo d'à côté en plein écran */}
       <Box
         sx={{
           flexGrow: 1,
           display: { xs: 'none', md: 'block' },
-          backgroundImage: `url(${campusImg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          height: '100vh',
+          overflow: 'hidden',
         }}
-      />
+      >
+        <Box
+          component="img"
+          src={campusImg}
+          alt="Campus SmartCampus"
+          sx={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'left center',
+            display: 'block',
+          }}
+        />
+      </Box>
     </Box>
   );
 }
