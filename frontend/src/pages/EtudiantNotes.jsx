@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   Container, Typography, Grid, Paper, Table, TableBody,
-  TableCell, TableHead, TableRow, Alert, Chip, Box
+  TableCell, TableHead, TableRow, Alert, Chip, Box, Button
 } from '@mui/material';
 import { etudiantService } from '../services/etudiantService';
 
@@ -24,7 +24,15 @@ export default function EtudiantNotes() {
 
   return (
     <Container sx={{ mt: 4, mb: 4, bgcolor: '#ffffff', color: '#000000', p: 4, borderRadius: 2, boxShadow: 3 }}>
-      <Typography variant="h4" gutterBottom>Mes Notes et Résultats</Typography>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+        <Typography variant="h4">Mes Notes et Résultats</Typography>
+        <Button
+          variant="contained"
+          onClick={() => etudiantService.downloadRelevePdf().catch(() => setError('Erreur lors du téléchargement du PDF.'))}
+        >
+          Télécharger mon relevé PDF
+        </Button>
+      </Box>
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
       {/* Résumé des Délibérations par Semestre */}
