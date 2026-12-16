@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Box, TextField, Button, Typography, Alert, CircularProgress
+  Box, TextField, Button, Typography, Alert, CircularProgress, Link
 } from '@mui/material';
 import { authService } from '../services/authService';
 import logoImg from '../assets/LOGO.png';
 import campusImg from '../assets/ensam-campus.jpeg';
-import { PRIMARY_MAIN, TEXT_PRIMARY, TEXT_SECONDARY, BORDER_LIGHT } from '../theme';
+import { PRIMARY_MAIN, TEXT_PRIMARY, TEXT_SECONDARY } from '../theme';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -35,113 +35,135 @@ export default function Login() {
   };
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#FFFFFF' }}>
-      {/* Colonne gauche : Petit Logo + Formulaire */}
+    <Box
+      sx={{
+        minHeight: '100vh',
+        bgcolor: '#F8FAFC',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        p: { xs: 1.5, sm: 3 },
+      }}
+    >
       <Box
         sx={{
-          width: { xs: '100%', md: '380px' },
-          flexShrink: 0,
-          p: { xs: 3, sm: 4 },
           display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          borderRight: { md: `1px solid ${BORDER_LIGHT}` },
+          flexDirection: 'row',
+          width: '100%',
+          maxWidth: 960,
+          minHeight: 580,
+          bgcolor: '#FFFFFF',
+          borderRadius: 3,
+          border: '1px solid #E2E8F0',
+          overflow: 'hidden',
+          boxShadow: '0 10px 30px rgba(15, 23, 42, 0.06)',
         }}
       >
-        {/* Petit Logo SmartCampus sans carré gris */}
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+        {/* Moitié gauche (50%) */}
+        <Box
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            p: { xs: 2.5, sm: 5 },
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          {/* Lien discret tout en haut à gauche + Logo centré */}
+          <Box>
+            <Link
+              component="button"
+              type="button"
+              underline="hover"
+              onClick={() => navigate('/')}
+              sx={{
+                color: TEXT_SECONDARY,
+                fontSize: 13,
+                fontWeight: 500,
+                display: 'inline-block',
+                mb: 2,
+                '&:hover': { color: PRIMARY_MAIN },
+              }}
+            >
+              ← Accueil
+            </Link>
+
+            <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+              <Box
+                component="img"
+                src={logoImg}
+                alt="SmartCampus"
+                onClick={() => navigate('/')}
+                sx={{ height: 90, objectFit: 'contain', mixBlendMode: 'multiply', cursor: 'pointer' }}
+              />
+            </Box>
+          </Box>
+
+          {/* Formulaire */}
+          <Box component="form" onSubmit={handleSubmit} sx={{ my: 2 }}>
+            <Typography variant="h4" fontWeight={700} color={TEXT_PRIMARY} align="center" gutterBottom>
+              Bienvenue
+            </Typography>
+            <Typography variant="body2" color={TEXT_SECONDARY} align="center" sx={{ mb: 2 }}>
+              Connectez-vous à votre portail universitaire
+            </Typography>
+
+            {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+
+            <TextField
+              label="Adresse Email"
+              type="email"
+              fullWidth
+              required
+              margin="normal"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="prenom.nom@smartcampus.tn"
+            />
+
+            <TextField
+              label="Mot de passe"
+              type="password"
+              fullWidth
+              required
+              margin="normal"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+            <Button
+              type="submit"
+              variant="contained"
+              fullWidth
+              size="large"
+              disabled={loading}
+              sx={{ mt: 3, py: 1.4, bgcolor: PRIMARY_MAIN, '&:hover': { bgcolor: '#00523C' } }}
+            >
+              {loading ? <CircularProgress size={24} color="inherit" /> : 'Se connecter'}
+            </Button>
+          </Box>
+
+          <Typography variant="caption" color={TEXT_SECONDARY} align="center">
+            © 2026 SmartCampus • Portail Universitaire
+          </Typography>
+        </Box>
+
+        {/* Moitié droite (50%) : Image */}
+        <Box sx={{ flex: 1, minWidth: 0 }}>
           <Box
             component="img"
-            src={logoImg}
-            alt="SmartCampus"
+            src={campusImg}
+            alt="Campus SmartCampus"
             sx={{
-              height: 56,
-              width: 56,
-              objectFit: 'contain',
-              mixBlendMode: 'multiply',
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+              display: 'block',
             }}
           />
-          <Box>
-            <Typography variant="h6" fontWeight={700} color={PRIMARY_MAIN} lineHeight={1.1}>
-              SmartCampus
-            </Typography>
-            <Typography variant="caption" color={TEXT_SECONDARY}>
-              Portail Universitaire
-            </Typography>
-          </Box>
         </Box>
-
-        {/* Formulaire */}
-        <Box component="form" onSubmit={handleSubmit} sx={{ my: 4 }}>
-          <Typography variant="h4" fontWeight={700} color={TEXT_PRIMARY} gutterBottom>
-            Bienvenue
-          </Typography>
-          <Typography variant="body2" color={TEXT_SECONDARY} sx={{ mb: 3 }}>
-            Connectez-vous à votre portail universitaire
-          </Typography>
-
-          {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-
-          <TextField
-            label="Adresse Email"
-            type="email"
-            fullWidth
-            required
-            margin="normal"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="prenom.nom@smartcampus.tn"
-          />
-
-          <TextField
-            label="Mot de passe"
-            type="password"
-            fullWidth
-            required
-            margin="normal"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-
-          <Button
-            type="submit"
-            variant="contained"
-            fullWidth
-            size="large"
-            disabled={loading}
-            sx={{ mt: 3, py: 1.4, bgcolor: PRIMARY_MAIN, '&:hover': { bgcolor: '#00523C' } }}
-          >
-            {loading ? <CircularProgress size={24} color="inherit" /> : 'Se connecter'}
-          </Button>
-        </Box>
-
-        {/* Pied de page */}
-        <Typography variant="caption" color={TEXT_SECONDARY}>
-          © 2026 SmartCampus • Portail Universitaire
-        </Typography>
-      </Box>
-
-      {/* Colonne droite : Grande photo d'à côté en plein écran */}
-      <Box
-        sx={{
-          flexGrow: 1,
-          display: { xs: 'none', md: 'block' },
-          height: '100vh',
-          overflow: 'hidden',
-        }}
-      >
-        <Box
-          component="img"
-          src={campusImg}
-          alt="Campus SmartCampus"
-          sx={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'left center',
-            display: 'block',
-          }}
-        />
       </Box>
     </Box>
   );

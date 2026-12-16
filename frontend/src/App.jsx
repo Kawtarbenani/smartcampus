@@ -3,6 +3,7 @@ import { ThemeProvider, CssBaseline } from '@mui/material';
 import theme from './theme';
 import Layout from './components/Layout';
 
+import Welcome from './pages/Welcome';
 import Login from './pages/Login';
 import Formations from './pages/Formations';
 import Etudiants from './pages/Etudiants';
@@ -20,6 +21,7 @@ export default function App() {
       <Router>
         <Routes>
           {/* Page Login sans sidebar */}
+          <Route path="/" element={<Welcome />} />
           <Route path="/login" element={<Login />} />
 
           {/* Toutes les autres pages AVEC la sidebar et le header */}
@@ -32,6 +34,7 @@ export default function App() {
             <Route path="/etudiant/fiche" element={<EtudiantFiche />} />
             <Route path="/etudiant/notes" element={<EtudiantNotes />} />
             <Route path="/emploi-du-temps" element={<EmploiDuTemps />} />
+            <Route path="*" element={<Navigate to="/" />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/login" />} />

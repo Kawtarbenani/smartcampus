@@ -16,17 +16,36 @@ const theme = createTheme({
   },
   shape: { borderRadius: 10 },
   typography: {
-    fontFamily: '"Inter", "Segoe UI", Roboto, sans-serif',
-    h4: { fontWeight: 700, color: TEXT_PRIMARY },
-    h6: { fontWeight: 600, color: TEXT_PRIMARY },
+    fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    h4: { fontWeight: 700, fontSize: '1.5rem', letterSpacing: '-0.02em', color: TEXT_PRIMARY },
+    h6: { fontWeight: 600, fontSize: '1.05rem', color: TEXT_PRIMARY },
   },
   components: {
+    MuiContainer: {
+      defaultProps: { maxWidth: false },
+      styleOverrides: {
+        root: {
+          backgroundColor: 'transparent !important',
+          border: 'none !important',
+          boxShadow: 'none !important',
+          padding: '0 !important',
+        },
+      },
+    },
     MuiPaper: {
       defaultProps: { elevation: 0 },
       styleOverrides: {
         root: {
+          backgroundColor: BG_PAPER,
           border: `1px solid ${BORDER_LIGHT}`,
+          boxShadow: 'none',
         },
+      },
+    },
+    MuiTextField: {
+      defaultProps: { size: 'small' },
+      styleOverrides: {
+        root: { backgroundColor: '#FFFFFF' },
       },
     },
     MuiButton: {
@@ -34,17 +53,49 @@ const theme = createTheme({
         root: {
           textTransform: 'none',
           fontWeight: 600,
+          borderRadius: 8,
           boxShadow: 'none',
+        },
+      },
+    },
+    MuiTable: {
+      styleOverrides: {
+        root: {
+          backgroundColor: BG_PAPER,
+          border: `1px solid ${BORDER_LIGHT}`,
+          borderRadius: 10,
+          overflow: 'hidden',
         },
       },
     },
     MuiTableCell: {
       styleOverrides: {
         head: {
-          fontWeight: 700,
+          fontWeight: 600,
+          fontSize: '0.78rem',
+          textTransform: 'uppercase',
+          letterSpacing: '0.05em',
           color: TEXT_SECONDARY,
           backgroundColor: BG_DEFAULT,
+          borderBottom: `1px solid ${BORDER_LIGHT}`,
         },
+        body: {
+          fontSize: '0.88rem',
+          color: TEXT_PRIMARY,
+          borderBottom: `1px solid ${BORDER_LIGHT}`,
+        },
+      },
+    },
+    MuiTableRow: {
+      styleOverrides: {
+        root: {
+          '&:hover': { backgroundColor: '#F8FAFC' },
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: { textTransform: 'none', fontWeight: 600 },
       },
     },
   },

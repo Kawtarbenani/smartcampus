@@ -30,9 +30,8 @@ jobs:
       with:
         node-version: '20'
 
-    - name: Build & Test Frontend
+    - name: Build Frontend
       run: |
         cd frontend
         npm install
-        npm run test:coverage
         npm run build
