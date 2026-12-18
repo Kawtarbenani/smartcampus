@@ -10,6 +10,7 @@ import Etudiants from './pages/Etudiants';
 import Enseignants from './pages/Enseignants';
 import AdminDeliberations from './pages/AdminDeliberations';
 import EnseignantDashboard from './pages/EnseignantDashboard';
+import SaisieNotes from './pages/SaisieNotes';
 import EtudiantFiche from './pages/EtudiantFiche';
 import EtudiantNotes from './pages/EtudiantNotes';
 import EmploiDuTemps from './pages/EmploiDuTemps';
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/admin/enseignants" element={<Enseignants />} />
             <Route path="/admin/deliberations" element={<AdminDeliberations />} />
             <Route path="/enseignant/dashboard" element={<EnseignantDashboard />} />
+            <Route path="/enseignant/notes/:moduleId" element={<SaisieNotes />} />
             <Route path="/etudiant/fiche" element={<EtudiantFiche />} />
             <Route path="/etudiant/notes" element={<EtudiantNotes />} />
             <Route path="/emploi-du-temps" element={<EmploiDuTemps />} />
