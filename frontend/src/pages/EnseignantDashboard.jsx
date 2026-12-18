@@ -69,12 +69,13 @@ export default function EnseignantDashboard() {
             <TableCell>Crédits</TableCell>
             <TableCell>Volume Horaire</TableCell>
             <TableCell>Année</TableCell>
+            <TableCell align="right">Actions</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {modules.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={7} align="center">Aucun module assigné pour le moment.</TableCell>
+              <TableCell colSpan={8} align="center">Aucun module assigné pour le moment.</TableCell>
             </TableRow>
           ) : (
             modules.map((m) => (
@@ -86,6 +87,15 @@ export default function EnseignantDashboard() {
                 <TableCell>{m.credits}</TableCell>
                 <TableCell>{m.volumeHoraire} h</TableCell>
                 <TableCell>{m.anneeUniversitaire}</TableCell>
+                <TableCell align="right">
+                  <Button
+                    variant="contained"
+                    size="small"
+                    onClick={() => navigate(`/enseignant/notes/${m.moduleId}`)}
+                  >
+                    Saisir les notes
+                  </Button>
+                </TableCell>
               </TableRow>
             ))
           )}
