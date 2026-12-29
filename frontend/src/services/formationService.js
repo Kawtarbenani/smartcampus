@@ -19,5 +19,6 @@ export const formationService = {
 
   getModules: () => axios.get(`${API_URL}/modules`, getAuthHeaders()).then(r => r.data),
   createModule: (data) => axios.post(`${API_URL}/modules`, data, getAuthHeaders()).then(r => r.data),
+  createModuleForAllFilieres: (data) => axios.post(`${API_URL}/modules/all-filieres`, data, getAuthHeaders()).then(r => r.data),
   deleteModule: (id) => axios.delete(`${API_URL}/modules/${id}`, getAuthHeaders()),
 };
