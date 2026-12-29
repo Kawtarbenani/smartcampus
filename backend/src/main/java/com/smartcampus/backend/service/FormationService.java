@@ -9,7 +9,9 @@ import com.smartcampus.backend.Repository.ModuleRepository;
 import com.smartcampus.backend.Repository.SemestreRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -75,15 +77,53 @@ public class FormationService {
         Semestre semestre = semestreRepository.findById(req.getSemestreId())
                 .orElseThrow(() -> new IllegalArgumentException("Semestre introuvable"));
 
-        Module module = Module.builder()
-                .code(req.getCode())
+        return moduleRepository.save(buildModule(req.getCode(), req, filiere, semestre));
+    }
+
+    /**
+     * Crée et affecte un module commun à toutes les filières existantes en une seule opération.
+     */
+    @Transactional
+    public List<Module> createModuleForAllFilieres(ModuleRequest req) {
+        List<Filiere> filieres = filiereRepository.findAll();
+        if (filieres.isEmpty()) {
+            throw new IllegalArgumentException("Aucune filière disponible");
+        }
+        Semestre semestre = semestreRepository.findById(req.getSemestreId())
+                .orElseThrow(() -> new IllegalArgumentException("Semestre introuvable"));
+
+        List<Module> modulesToSave = new ArrayList<>();
+        for (Filiere filiere : filieres) {
+            String moduleCode = buildModuleCodeForFiliere(req.getCode(), filiere.getCode());
+            if (moduleRepository.existsByCode(moduleCode)) {
+                throw new IllegalArgumentException("Code module déjà utilisé : " + moduleCode);
+            }
+            modulesToSave.add(buildModule(moduleCode, req, filiere, semestre));
+        }
+        return moduleRepository.saveAll(modulesToSave);
+    }
+
+    private Module buildModule(String code, ModuleRequest req, Filiere filiere, Semestre semestre) {
+        return Module.builder()
+                .code(code)
                 .nom(req.getNom())
                 .credits(req.getCredits())
                 .volumeHoraire(req.getVolumeHoraire())
                 .filiere(filiere)
                 .semestre(semestre)
                 .build();
-        return moduleRepository.save(module);
+    }
+
+    private String buildModuleCodeForFiliere(String baseCode, String filiereCode) {
+        String cleanBase = baseCode == null ? "" : baseCode.trim();
+        String cleanFiliere = filiereCode == null ? "" : filiereCode.trim();
+        String suffix = "-" + cleanFiliere;
+        int maxBaseLen = Math.max(1, 30 - suffix.length());
+        if (cleanBase.length() > maxBaseLen) {
+            cleanBase = cleanBase.substring(0, maxBaseLen);
+        }
+        String combined = cleanBase + suffix;
+        return combined.length() > 30 ? combined.substring(0, 30) : combined;
     }
 
     public void deleteModule(Long id) {

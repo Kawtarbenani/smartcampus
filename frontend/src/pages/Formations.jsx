@@ -57,16 +57,28 @@ export default function Formations() {
     e.preventDefault();
     setError('');
     try {
-      await formationService.createModule({
-        ...moduleForm,
+      const basePayload = {
+        code: moduleForm.code,
+        nom: moduleForm.nom,
         credits: Number(moduleForm.credits),
         volumeHoraire: Number(moduleForm.volumeHoraire),
-        filiereId: Number(moduleForm.filiereId),
         semestreId: Number(moduleForm.semestreId),
-      });
+      };
+
+      if (moduleForm.filiereId === 'ALL') {
+        await formationService.createModuleForAllFilieres(basePayload);
+      } else {
+        await formationService.createModule({
+          ...basePayload,
+          filiereId: Number(moduleForm.filiereId),
+        });
+      }
+
       setModuleForm({ code: '', nom: '', credits: 3, volumeHoraire: 36, filiereId: '', semestreId: '' });
       loadAll();
-    } catch { setError("Impossible d'ajouter le module."); }
+    } catch (err) {
+      setError(err.response?.data?.message || "Impossible d'ajouter le module.");
+    }
   };
 
   return (
@@ -131,7 +143,12 @@ export default function Formations() {
             <TextField label="Nom" required value={moduleForm.nom} onChange={e => setModuleForm({ ...moduleForm, nom: e.target.value })} />
             <TextField label="Crédits" type="number" required value={moduleForm.credits} onChange={e => setModuleForm({ ...moduleForm, credits: e.target.value })} />
             <TextField label="Volume Horaire" type="number" required value={moduleForm.volumeHoraire} onChange={e => setModuleForm({ ...moduleForm, volumeHoraire: e.target.value })} />
-            <TextField select label="Filière" required sx={{ minWidth: 160 }} value={moduleForm.filiereId} onChange={e => setModuleForm({ ...moduleForm, filiereId: e.target.value })}>
+            <TextField select label="Filière" required sx={{ minWidth: 200 }} value={moduleForm.filiereId} onChange={e => setModuleForm({ ...moduleForm, filiereId: e.target.value })}>
+              {filieres.length > 0 && (
+                <MenuItem value="ALL" sx={{ fontWeight: 'bold' }}>
+                  Toutes les filières (ALL)
+                </MenuItem>
+              )}
               {filieres.map(f => <MenuItem key={f.id} value={f.id}>{f.code} - {f.nom}</MenuItem>)}
             </TextField>
             <TextField select label="Semestre" required sx={{ minWidth: 140 }} value={moduleForm.semestreId} onChange={e => setModuleForm({ ...moduleForm, semestreId: e.target.value })}>
