@@ -70,6 +70,11 @@ public class FormationAdminController {
         return ResponseEntity.status(HttpStatus.CREATED).body(formationService.createModule(request));
     }
 
+    @PostMapping("/modules/all-filieres")
+    public ResponseEntity<List<Module>> createModuleForAllFilieres(@RequestBody ModuleRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(formationService.createModuleForAllFilieres(request));
+    }
+
     @DeleteMapping("/modules/{id}")
     public ResponseEntity<Void> deleteModule(@PathVariable Long id) {
         formationService.deleteModule(id);
