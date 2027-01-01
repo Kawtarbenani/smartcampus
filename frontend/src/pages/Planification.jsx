@@ -93,7 +93,8 @@ export default function Planification() {
           label="Date de la séance"
           type="date"
           required
-          InputLabelProps={{ shrink: true }}
+          slotProps={{ inputLabel: { shrink: true } }}
+          sx={{ minWidth: 170 }}
           value={form.dateSeance}
           onChange={(e) => setForm({ ...form, dateSeance: e.target.value })}
         />
@@ -101,7 +102,8 @@ export default function Planification() {
           label="Heure début"
           type="time"
           required
-          InputLabelProps={{ shrink: true }}
+          slotProps={{ inputLabel: { shrink: true } }}
+          sx={{ minWidth: 140 }}
           value={form.heureDebut}
           onChange={(e) => setForm({ ...form, heureDebut: e.target.value })}
         />
@@ -109,7 +111,8 @@ export default function Planification() {
           label="Heure fin"
           type="time"
           required
-          InputLabelProps={{ shrink: true }}
+          slotProps={{ inputLabel: { shrink: true } }}
+          sx={{ minWidth: 140 }}
           value={form.heureFin}
           onChange={(e) => setForm({ ...form, heureFin: e.target.value })}
         />
