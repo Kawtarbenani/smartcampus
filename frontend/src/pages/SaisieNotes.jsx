@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   Container, Typography, Table, TableBody, TableCell, TableHead,
-  TableRow, TextField, Button, Alert, Box, Chip
+  TableRow, TextField, Button, Alert, Box, Chip, FormControl, InputLabel, Select, MenuItem
 } from '@mui/material';
 import { enseignantService } from '../services/enseignantService';
 
@@ -10,6 +10,7 @@ export default function SaisieNotes() {
   const { moduleId } = useParams();
   const navigate = useNavigate();
 
+  const [modules, setModules] = useState([]);
   const [rows, setRows] = useState([]);
   const [moduleInfo, setModuleInfo] = useState(null);
   const [error, setError] = useState('');
@@ -20,14 +21,30 @@ export default function SaisieNotes() {
     const loadData = async () => {
       try {
         setError('');
-        const [modules, etudiants, notes] = await Promise.all([
-          enseignantService.getMesModules(),
-          enseignantService.getEtudiantsByModule(moduleId),
-          enseignantService.getNotesByModule(moduleId)
-        ]);
+        setSuccess('');
+        const mods = await enseignantService.getMesModules();
+        setModules(mods);
 
-        const mod = modules.find(m => String(m.moduleId) === String(moduleId));
+        if (mods.length === 0) {
+          setModuleInfo(null);
+          setRows([]);
+          return;
+        }
+
+        const activeModuleId = moduleId || String(mods[0].moduleId);
+        const mod = mods.find(m => String(m.moduleId) === String(activeModuleId));
         setModuleInfo(mod || null);
+
+        if (!mod) {
+          setRows([]);
+          setError('Module introuvable ou non affecté à cet enseignant.');
+          return;
+        }
+
+        const [etudiants, notes] = await Promise.all([
+          enseignantService.getEtudiantsByModule(activeModuleId),
+          enseignantService.getNotesByModule(activeModuleId)
+        ]);
 
         const notesMap = new Map(notes.map(n => [n.etudiantId, n]));
         const merged = etudiants.map(e => {
@@ -70,9 +87,10 @@ export default function SaisieNotes() {
 
     try {
       setSavingId(row.etudiantId);
+      const targetModuleId = moduleInfo ? moduleInfo.moduleId : Number(moduleId);
       const saved = await enseignantService.saisirNote({
         etudiantId: row.etudiantId,
-        moduleId: Number(moduleId),
+        moduleId: targetModuleId,
         noteCc: cc,
         noteExamen: ex
       });
@@ -94,15 +112,39 @@ export default function SaisieNotes() {
 
   return (
     <Container sx={{ mt: 4, mb: 4, bgcolor: '#ffffff', color: '#000000', p: 4, borderRadius: 2, boxShadow: 3 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2, mb: 3 }}>
         <Typography variant="h4">
           Saisie des Notes {moduleInfo ? `— ${moduleInfo.code} : ${moduleInfo.nom}` : ''}
         </Typography>
-        <Button variant="outlined" onClick={() => navigate('/enseignant/dashboard')}>
-          Retour aux modules
-        </Button>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+          {modules.length > 0 && (
+            <FormControl size="small" sx={{ minWidth: 260 }}>
+              <InputLabel id="select-module-label">Module</InputLabel>
+              <Select
+                labelId="select-module-label"
+                label="Module"
+                value={moduleInfo ? String(moduleInfo.moduleId) : ''}
+                onChange={(e) => navigate(`/enseignant/notes/${e.target.value}`)}
+              >
+                {modules.map((m) => (
+                  <MenuItem key={m.moduleId} value={String(m.moduleId)}>
+                    {m.code} — {m.nom}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          )}
+          <Button variant="outlined" onClick={() => navigate('/enseignant/dashboard')}>
+            Retour aux modules
+          </Button>
+        </Box>
       </Box>
 
+      {modules.length === 0 && !error && (
+        <Alert severity="info" sx={{ mb: 2 }}>
+          Aucun module ne vous est encore affecté. Demandez à un administrateur de vous affecter un module pour pouvoir saisir les notes.
+        </Alert>
+      )}
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
       {success && <Alert severity="success" sx={{ mb: 2 }}>{success}</Alert>}
 

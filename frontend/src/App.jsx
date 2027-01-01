@@ -14,6 +14,7 @@ import SaisieNotes from './pages/SaisieNotes';
 import EtudiantFiche from './pages/EtudiantFiche';
 import EtudiantNotes from './pages/EtudiantNotes';
 import EmploiDuTemps from './pages/EmploiDuTemps';
+import Planification from './pages/Planification';
 
 export default function App() {
   return (
@@ -30,8 +31,10 @@ export default function App() {
             <Route path="/admin/formations" element={<Formations />} />
             <Route path="/admin/etudiants" element={<Etudiants />} />
             <Route path="/admin/enseignants" element={<Enseignants />} />
+            <Route path="/admin/planification" element={<Planification />} />
             <Route path="/admin/deliberations" element={<AdminDeliberations />} />
             <Route path="/enseignant/dashboard" element={<EnseignantDashboard />} />
+            <Route path="/enseignant/notes" element={<SaisieNotes />} />
             <Route path="/enseignant/notes/:moduleId" element={<SaisieNotes />} />
             <Route path="/etudiant/fiche" element={<EtudiantFiche />} />
             <Route path="/etudiant/notes" element={<EtudiantNotes />} />
