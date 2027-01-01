@@ -41,17 +41,16 @@ class AuthControllerTest {
 
     @BeforeEach
     void setUp() {
-        enseignantRepository.deleteAll();
-        etudiantRepository.deleteAll();
-        userRepository.deleteAll();
-        User testUser = User.builder()
-                .nom("Benali")
-                .prenom("Karim")
-                .email("karim@smartcampus.tn")
-                .password(passwordEncoder.encode("secret123"))
-                .role(Role.ETUDIANT)
-                .build();
-        userRepository.save(testUser);
+        if (!userRepository.existsByEmail("karim@smartcampus.tn")) {
+            User testUser = User.builder()
+                    .nom("Benali")
+                    .prenom("Karim")
+                    .email("karim@smartcampus.tn")
+                    .password(passwordEncoder.encode("secret123"))
+                    .role(Role.ETUDIANT)
+                    .build();
+            userRepository.save(testUser);
+        }
     }
 
     @Test
