@@ -13,10 +13,12 @@ const MENUS_PAR_ROLE = {
     { label: 'Formations (Filières / Modules)', path: '/admin/formations' },
     { label: 'Étudiants', path: '/admin/etudiants' },
     { label: 'Enseignants & Affectations', path: '/admin/enseignants' },
+    { label: 'Planification', path: '/admin/planification' },
     { label: 'Délibérations', path: '/admin/deliberations' },
   ],
   ENSEIGNANT: [
     { label: 'Mes Modules (Dashboard)', path: '/enseignant/dashboard' },
+    { label: 'Saisie des notes', path: '/enseignant/notes' },
     { label: 'Mon Emploi du Temps', path: '/emploi-du-temps' },
   ],
   ETUDIANT: [
@@ -71,7 +73,9 @@ export default function Layout() {
 
         <List sx={{ px: 1.5, py: 2, flexGrow: 1 }}>
           {menus.map((item) => {
-            const active = location.pathname === item.path;
+            const active =
+              location.pathname === item.path ||
+              (item.path === '/enseignant/notes' && location.pathname.startsWith('/enseignant/notes'));
             return (
               <ListItemButton
                 key={item.path}
